@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Roleplay Bot - Model Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Roleplay Bot</h1>
+            <p class="subtitle">Model Management Dashboard</p>
+        </header>
+
+        <section class="status-section">
+            <div class="status-card">
+                <h3>Bot Status</h3>
+                <div class="status-indicator" id="bot-status">
+                    <span class="dot"></span>
+                    <span class="text">Checking...</span>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>Active Model</h3>
+                <div id="active-model-display">Loading...</div>
+            </div>
+            <div class="status-card">
+                <h3>Content Filter</h3>
+                <div id="filter-status">Loading...</div>
+            </div>
+        </section>
+
+        <section class="models-section">
+            <div class="section-header">
+                <h2>AI Models</h2>
+                <button class="btn btn-primary" onclick="showAddModal()">+ Add Model</button>
+            </div>
+            <div class="models-grid" id="models-grid">
+                Loading models...
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <h2>Filter Settings</h2>
+            <div class="filter-controls">
+                <div class="control-group">
+                    <label>Filter Enabled</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="filter-toggle" onchange="toggleFilter()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>Strictness Level</label>
+                    <select id="strictness-select" onchange="setStrictness()">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="add-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Model</h3>
+                <button class="close-btn" onclick="hideAddModal()">&times;</button>
+            </div>
+            <form id="add-model-form" onsubmit="addModel(event)">
+                <div class="form-group">
+                    <label for="model-id">Model ID</label>
+                    <input type="text" id="model-id" required placeholder="e.g., pirate_captain">
+                </div>
+                <div class="form-group">
+                    <label for="model-name">Display Name</label>
+                    <input type="text" id="model-name" required placeholder="e.g., Pirate Captain">
+                </div>
+                <div class="form-group">
+                    <label for="model-personality">Personality Description</label>
+                    <textarea id="model-personality" required rows="4" placeholder="Describe how this AI should behave..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="model-temperature">Temperature</label>
+                        <input type="number" id="model-temperature" value="0.7" min="0" max="1" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="model-tokens">Max Tokens</label>
+                        <input type="number" id="model-tokens" value="150" min="50" max="500">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideAddModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Model</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Model</h3>
+                <button class="close-btn" onclick="hideEditModal()">&times;</button>
+            </div>
+            <form id="edit-model-form" onsubmit="updateModel(event)">
+                <input type="hidden" id="edit-model-id">
+                <div class="form-group">
+                    <label for="edit-model-name">Display Name</label>
+                    <input type="text" id="edit-model-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-model-personality">Personality Description</label>
+                    <textarea id="edit-model-personality" required rows="4"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-model-temperature">Temperature</label>
+                        <input type="number" id="edit-model-temperature" min="0" max="1" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-model-tokens">Max Tokens</label>
+                        <input type="number" id="edit-model-tokens" min="50" max="500">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideEditModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

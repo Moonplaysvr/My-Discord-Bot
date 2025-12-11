@@ -5,6 +5,8 @@ description = "Add your description here"
 requires-python = ">=3.11"
 dependencies = [
     "discord-py>=2.6.4",
+    "flask>=3.1.2",
+    "python-dotenv>=1.2.1",
 ]
 
 [[tool.uv.index]]

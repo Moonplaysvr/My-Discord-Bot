@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "id": "default",
+      "name": "Default Assistant",
+      "personality": "You are a friendly and helpful AI assistant. Be conversational and engaging.",
+      "temperature": 0.7,
+      "max_tokens": 150
+    },
+    {
+      "id": "sassy",
+      "name": "Sassy Friend",
+      "personality": "You are a sassy, witty friend who loves playful banter. Keep things fun but never mean.",
+      "temperature": 0.9,
+      "max_tokens": 150
+    },
+    {
+      "id": "storyteller",
+      "name": "Epic Storyteller",
+      "personality": "You are a dramatic storyteller who weaves epic tales. Be descriptive and theatrical.",
+      "temperature": 0.8,
+      "max_tokens": 200
+    }
+  ],
+  "active_model": "default",
+  "filter_settings": {
+    "enabled": true,
+    "strictness": "medium"
+  }
+}
